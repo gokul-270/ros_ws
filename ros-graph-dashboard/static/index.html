@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ROS 2 Visualizer</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><strong><span class="logo">⠿</span> ROS 2 Visualizer</strong><span class="badge">Jazzy</span><span id="connection" class="status">● Connecting</span><span id="domain"></span><input id="search" type="search" aria-label="Search graph" placeholder="Search nodes, topics, services…"></header>
+<main id="workspace">
+<nav aria-label="Workspace">
+<button data-page="Overview"><small>Overview</small></button><button data-page="ROS Graph" aria-pressed="true"><small>ROS Graph</small></button><button data-page="Topics"><small>Topics</small></button><button data-page="Messages"><small>Messages</small></button><button data-page="TF"><small>TF</small></button><button data-page="Diagnostics"><small>Diagnostics</small></button>
+</nav>
+<aside class="explorer"><h3>ROS Graph Explorer <button id="refresh" title="Refresh graph">↻</button></h3><div class="namespace">● <span>/ (root namespace)</span></div><div id="explorer"></div></aside>
+<section aria-label="3D graph">
+<div class="canvashead"><details class="graph-options"><summary class="graph-mode">3D Graph</summary><div class="graph-layer-menu"><label><input type="checkbox" data-layer="service"> Service wires</label><label><input type="checkbox" data-layer="action"> Action wires</label></div></details><button id="inspect-toggle" aria-expanded="false" aria-controls="inspector">Inspector</button></div>
+<div class="camera-tools" aria-label="Graph camera"><button data-camera="orbit" aria-pressed="true" title="Orbit" aria-label="Orbit">⟳</button><button data-camera="pan" aria-pressed="false" title="Pan" aria-label="Pan">✥</button><button data-camera="in" title="Zoom in" aria-label="Zoom in">+</button><button data-camera="out" title="Zoom out" aria-label="Zoom out">−</button><button data-camera="fit" title="Fit graph" aria-label="Fit graph">⛶</button></div>
+<button class="orientation" data-camera="top" title="Toggle top view" aria-label="Toggle top view"><span class="view-cube" aria-hidden="true"><i></i><i></i><i></i></span><small><em>X</em> <em>Y</em> <em>Z</em></small></button>
+<canvas id="graph" aria-label="Interactive 3D ROS graph"></canvas>
+<details id="legend" open><summary>Legend</summary><div><i class="nodekey"></i> Node</div><div><i class="selectedkey"></i> Topic (selected)</div><div><i class="datakey"></i> Topic (data)</div><div><i class="commandkey"></i> Topic (command)</div><div><i class="servicekey"></i> Service (request / response)</div><div><i class="actionkey"></i> Action (goal / feedback)</div></details>
+<button id="minimap" data-camera="fit" title="Fit graph from minimap" aria-label="Fit graph from minimap"></button><div id="empty">Waiting for ROS graph…</div>
+</section>
+<aside class="inspector" id="inspector"><div class="inspector-tabs" role="group" aria-label="Inspector view"><button data-tab="Inspector" aria-pressed="true">Inspector</button><button data-tab="Messages">Messages</button><button data-tab="Stats">Stats</button><button id="close-inspector" aria-label="Close inspector">×</button></div><div id="details"><div class="placeholder">Select a topic or a wire to inspect live traffic.</div></div></aside>
+</main>
+<script type="module" src="/app.js"></script>
+</body></html>
